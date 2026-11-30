@@ -38,7 +38,7 @@ export type CommandResult = {
   /** clear the scrollback */
   clear?: boolean;
   /** trigger a visual effect */
-  effect?: "matrix" | "confetti" | "hack";
+  effect?: "matrix";
 };
 
 export type Command = {
@@ -398,7 +398,6 @@ export const commands: Command[] = [
       const sub = (args.join(" ") || "").toLowerCase();
       if (sub.replace(/[\s-]/g, "").includes("hire")) {
         return {
-          effect: "confetti",
           lines: [
             blank(),
             L(t("  [sudo] password for recruiter: ", "dim"), t("********", "white")),
@@ -436,7 +435,7 @@ export const commands: Command[] = [
         L(t("      .------.", "white")),
         L(t("      |      |]", "white")),
         L(t("      |______| ", "white")),
-        L(t("       \____/  ", "white")),
+        L(t("       \\____/  ", "white")),
         blank(),
         L(t("  caffeine levels: ", "dim"), t("optimal", "green")),
         L(t("  deploy risk:     ", "dim"), t("acceptable", "green")),
@@ -531,6 +530,43 @@ export function completionsFor(input: string): string[] {
 }
 
 /* ------------------------------------------------------------------ */
+/*  "did you mean …?"                                                 */
+/* ------------------------------------------------------------------ */
+function editDistance(a: string, b: string): number {
+  const row = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    let prev = row[0];
+    row[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const tmp = row[j];
+      row[j] = Math.min(
+        row[j] + 1,
+        row[j - 1] + 1,
+        prev + (a[i - 1] === b[j - 1] ? 0 : 1)
+      );
+      prev = tmp;
+    }
+  }
+  return row[b.length];
+}
+
+function suggestCommand(head: string): string | undefined {
+  // "hire", "hireme", "hire-me" … all mean the sudo easter egg
+  if (head.replace(/[\s-]/g, "").startsWith("hire")) return "sudo hire-me";
+
+  let best: string | undefined;
+  let bestScore = Infinity;
+  for (const name of COMMAND_NAMES) {
+    const score = name.startsWith(head) ? 0 : editDistance(head, name);
+    if (score < bestScore) {
+      best = name;
+      bestScore = score;
+    }
+  }
+  return bestScore <= 2 ? best : undefined;
+}
+
+/* ------------------------------------------------------------------ */
 /*  Execute                                                           */
 /* ------------------------------------------------------------------ */
 export function runCommand(raw: string): CommandResult {
@@ -541,9 +577,7 @@ export function runCommand(raw: string): CommandResult {
   const cmd = resolveCommand(head);
 
   if (!cmd) {
-    const suggestion = COMMAND_NAMES.find(
-      (n) => n.startsWith(head.slice(0, 2)) || head.startsWith(n.slice(0, 2))
-    );
+    const suggestion = suggestCommand(head.toLowerCase());
     return {
       lines: [
         blank(),

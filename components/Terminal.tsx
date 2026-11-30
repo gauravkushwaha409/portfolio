@@ -18,7 +18,8 @@ const COLOR: Record<NonNullable<Seg["c"]>, string> = {
   dim: "text-white/35",
   text: "text-white/70",
   white: "text-white",
-  accent: "text-cyan-300",
+  // follows the `theme <name>` command (sets --term-accent)
+  accent: "text-[color:var(--term-accent,#67e8f9)]",
   cyan: "text-cyan-400",
   pink: "text-pink-400",
   green: "text-emerald-400",
@@ -145,10 +146,18 @@ export default function Terminal() {
       return;
     }
 
+    if (e.key === "Escape") {
+      // keyboard users leave the terminal with Esc (or Tab on an empty prompt)
+      setHint("");
+      inputRef.current?.blur();
+      return;
+    }
+
     if (e.key === "Tab") {
-      e.preventDefault();
+      if (e.shiftKey || !input.trim()) return; // let focus move on
       const matches = completionsFor(input);
       if (!matches.length) return;
+      e.preventDefault();
       if (matches.length === 1) {
         setInput(matches[0] + " ");
         setHint("");
@@ -266,10 +275,11 @@ export default function Terminal() {
           data-native-scroll
           className="no-scrollbar h-[430px] overflow-y-auto px-4 py-4 font-mono text-[12.5px] leading-[1.7] sm:h-[480px] sm:px-6 sm:text-[13px]"
         >
+          <div role="log" aria-live="polite" aria-label="Terminal output">
           {entries.map((entry, i) =>
             entry.kind === "cmd" ? (
               <div key={i} className="mt-3 flex flex-wrap items-baseline gap-x-2">
-                <span className="text-cyan-400">➜</span>
+                <span className="text-[color:var(--term-accent,#22d3ee)]">➜</span>
                 <span className="text-indigo-400">~</span>
                 <span className="text-white/85">{entry.text}</span>
               </div>
@@ -284,6 +294,8 @@ export default function Terminal() {
             )
           )}
 
+          </div>
+
           {/* completion hint */}
           {hint && (
             <div className="mt-2 font-mono text-[11px] text-white/25">{hint}</div>
@@ -291,7 +303,7 @@ export default function Terminal() {
 
           {/* live prompt */}
           <div className="mt-3 flex items-baseline gap-2">
-            <span className="shrink-0 text-cyan-400">➜</span>
+            <span className="shrink-0 text-[color:var(--term-accent,#22d3ee)]">➜</span>
             <span className="shrink-0 text-indigo-400">~</span>
             <div className="relative flex-1">
               <input
@@ -307,7 +319,7 @@ export default function Terminal() {
                 autoCapitalize="off"
                 aria-label="Terminal input"
                 placeholder="type a command…"
-                className="w-full bg-transparent text-white/90 caret-cyan-300 outline-none placeholder:text-white/20"
+                className="w-full bg-transparent text-white/90 caret-[color:var(--term-accent,#67e8f9)] outline-none placeholder:text-white/20"
               />
             </div>
           </div>

@@ -99,7 +99,7 @@ export default function TerminalSection() {
               </div>
               <ul className="mt-4 space-y-2">
                 {[
-                  ["projects", "the receipts, with metrics"],
+                  ["projects", "what I've built and shipped"],
                   ["expertise", "depth, not just a list of tools"],
                   ["theme matrix", "changes the accent live"],
                   ["sudo hire-me", "you'll want to see this"],
