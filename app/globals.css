@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  /* colour tokens live in tailwind.config.js */
+  /* colour tokens live in tailwind.config.ts */
   --bg: #05060a;
 }
 

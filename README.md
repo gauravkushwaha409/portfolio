@@ -99,7 +99,7 @@ Update `experiences`, `projects`, `skillGroups`, `expertise`, `principles`, `mar
 
 **2. Résumé** — drop your PDF into `public/` and point `profile.resume` at it.
 
-**3. Colours** — edit the tokens in `tailwind.config.js` (`brand`, `ember`, `flame`, `ink`, `panel`) and the matching CSS variables in `app/globals.css`.
+**3. Colours** — edit the tokens in `tailwind.config.ts` (`brand`, `ember`, `flame`, `ink`, `panel`) and the page background (`--bg`) in `app/globals.css`.
 
 **4. 3D scene** — tweak shader uniforms in `components/HeroScene.tsx`
 (`uColorA`, `uColorB`, `uColorC`) or swap the geometry for any other `THREE.*Geometry`.
