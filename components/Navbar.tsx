@@ -108,7 +108,7 @@ export default function Navbar() {
         </nav>
 
         <div className="nav-item hidden items-center gap-3 md:flex">
-          <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-white/40">
+          <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-white/50">
             <span className="relative flex h-1.5 w-1.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />

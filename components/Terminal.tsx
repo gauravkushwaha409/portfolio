@@ -15,7 +15,7 @@ import {
 /*  colour map                                                        */
 /* ------------------------------------------------------------------ */
 const COLOR: Record<NonNullable<Seg["c"]>, string> = {
-  dim: "text-white/35",
+  dim: "text-white/50",
   text: "text-white/70",
   white: "text-white",
   // follows the `theme <name>` command (sets --term-accent)
@@ -260,10 +260,10 @@ export default function Terminal() {
           <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-          <span className="ml-3 font-mono text-[11px] text-white/35">
+          <span className="ml-3 font-mono text-[11px] text-white/50">
             gaurav@portfolio — zsh
           </span>
-          <span className="ml-auto hidden items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white/20 sm:flex">
+          <span className="ml-auto hidden items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white/50 sm:flex">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400/70" />
             interactive
           </span>
@@ -298,7 +298,7 @@ export default function Terminal() {
 
           {/* completion hint */}
           {hint && (
-            <div className="mt-2 font-mono text-[11px] text-white/25">{hint}</div>
+            <div className="mt-2 font-mono text-[11px] text-white/50">{hint}</div>
           )}
 
           {/* live prompt */}
@@ -319,7 +319,7 @@ export default function Terminal() {
                 autoCapitalize="off"
                 aria-label="Terminal input"
                 placeholder="type a command…"
-                className="w-full bg-transparent text-white/90 caret-[color:var(--term-accent,#67e8f9)] outline-none placeholder:text-white/20"
+                className="w-full bg-transparent text-white/90 caret-[color:var(--term-accent,#67e8f9)] outline-none placeholder:text-white/50"
               />
             </div>
           </div>
@@ -336,7 +336,7 @@ export default function Terminal() {
 
       {/* quick chips — essential for mobile */}
       <div className="mt-3 flex flex-wrap items-center gap-1.5">
-        <span className="mr-1 font-mono text-[9px] uppercase tracking-[0.2em] text-white/25">
+        <span className="mr-1 font-mono text-[9px] uppercase tracking-[0.2em] text-white/50">
           Try
         </span>
         {QUICK_CHIPS.map((chip) => (

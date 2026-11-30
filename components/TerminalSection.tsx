@@ -75,7 +75,7 @@ export default function TerminalSection() {
           {/* cheat sheet */}
           <aside className="space-y-3">
             <div className="term-side card">
-              <div className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-white/30">
+              <div className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-white/50">
                 Keyboard
               </div>
               <ul className="mt-4 space-y-2.5">
@@ -96,7 +96,7 @@ export default function TerminalSection() {
             </div>
 
             <div className="term-side card">
-              <div className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-white/30">
+              <div className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-white/50">
                 Four commands worth trying
               </div>
               <ul className="mt-4 space-y-2">
@@ -108,7 +108,7 @@ export default function TerminalSection() {
                 ].map(([cmd, why]) => (
                   <li key={cmd} className="flex flex-wrap items-baseline gap-x-2">
                     <code className="font-mono text-[11.5px] text-cyan-300">{cmd}</code>
-                    <span className="font-mono text-[10px] text-white/30">— {why}</span>
+                    <span className="font-mono text-[10px] text-white/50">— {why}</span>
                   </li>
                 ))}
               </ul>
@@ -119,7 +119,7 @@ export default function TerminalSection() {
                 Built with a typed command registry, Tab-completion and history
                 — because a portfolio should be inspectable.
               </p>
-              <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-white/25">
+              <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-white/50">
                 ~1.5 kB gzipped · zero dependencies
               </p>
             </div>

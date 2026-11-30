@@ -106,7 +106,7 @@ export default function Preloader() {
           />
         </div>
 
-        <div className="flex w-full items-center justify-between font-mono text-[11px] uppercase tracking-[0.25em] text-white/40">
+        <div className="flex w-full items-center justify-between font-mono text-[11px] uppercase tracking-[0.25em] text-white/50">
           <span>Loading experience</span>
           <span ref={counterRef}>000</span>
         </div>

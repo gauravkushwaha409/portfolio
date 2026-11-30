@@ -79,7 +79,7 @@ export default function Skills() {
           </div>
           <p className="max-w-[260px] pb-2 text-[13px] leading-relaxed text-mist">
             Deep on the TypeScript/React/Node axis, comfortable everywhere else
-            — from SQL tuning to shader code.
+            — from Postgres and Linux servers to real-time and AI features.
           </p>
         </div>
 
@@ -107,7 +107,7 @@ export default function Skills() {
                   <h3 className="font-display text-[17px] font-semibold tracking-tight text-white">
                     {group.title}
                   </h3>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/30">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">
                     {group.items.length} core skills
                   </p>
                 </div>
@@ -118,7 +118,7 @@ export default function Skills() {
                   <div key={item.name}>
                     <div className="mb-1.5 flex items-center justify-between">
                       <span className="text-[12.5px] text-white/70">{item.name}</span>
-                      <span className="font-mono text-[10px] text-white/30">
+                      <span className="font-mono text-[10px] text-white/50">
                         {item.level}%
                       </span>
                     </div>

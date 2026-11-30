@@ -237,7 +237,7 @@ export default function ThreeCanvas({
           className={`pointer-events-auto rounded-full border px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.14em] transition ${
             key === model
               ? "border-ember/50 bg-ember/15 text-ember"
-              : "border-white/[0.1] bg-black/50 text-white/40 hover:border-white/25 hover:text-white/70"
+              : "border-white/[0.1] bg-black/50 text-white/50 hover:border-white/25 hover:text-white/70"
           }`}
         >
           {MODEL_LABELS[key]}

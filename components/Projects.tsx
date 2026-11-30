@@ -27,7 +27,7 @@ function ProjectVisual({ accent, title }: { accent: string; title: string }) {
           <span className="h-2 w-2 rounded-full bg-white/15" />
           <span className="h-2 w-2 rounded-full bg-white/10" />
           <span className="h-2 w-2 rounded-full bg-white/10" />
-          <span className="ml-3 font-mono text-[9px] uppercase tracking-[0.2em] text-white/30">
+          <span className="ml-3 font-mono text-[9px] uppercase tracking-[0.2em] text-white/50">
             {title}
           </span>
         </div>
@@ -76,7 +76,7 @@ function ProjectVisual({ accent, title }: { accent: string; title: string }) {
 function ProjectCard({ p, large }: { p: Project; large?: boolean }) {
   return (
     <TiltCard
-      className={`group ${large ? "lg:col-span-6" : "lg:col-span-3"}`}
+      className="group"
       innerClassName="flex h-full flex-col"
     >
       <article className="card card-glow flex h-full flex-col !p-0">
@@ -103,7 +103,7 @@ function ProjectCard({ p, large }: { p: Project; large?: boolean }) {
               <div className="font-display text-lg font-semibold text-ember">
                 {p.metric.value}
               </div>
-              <div className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/30">
+              <div className="font-mono text-[9px] uppercase tracking-[0.16em] text-white/50">
                 {p.metric.label}
               </div>
             </div>
@@ -153,7 +153,7 @@ function ProjectCard({ p, large }: { p: Project; large?: boolean }) {
               href={p.repo}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center gap-1.5 text-[12.5px] text-white/40 transition-colors hover:text-white"
+              className="flex items-center gap-1.5 text-[12.5px] text-white/50 transition-colors hover:text-white"
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49v-1.7c-2.78.62-3.37-1.37-3.37-1.37-.46-1.18-1.11-1.5-1.11-1.5-.9-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.34 1.12 2.91.86.09-.66.35-1.12.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9v2.81c0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.25C22 6.58 17.52 2 12 2z" />
@@ -161,7 +161,7 @@ function ProjectCard({ p, large }: { p: Project; large?: boolean }) {
               Source
             </a>
             )}
-            <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.2em] text-white/20">
+            <span className="ml-auto font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">
               {p.kind}
             </span>
           </div>
@@ -231,7 +231,7 @@ export default function Projects() {
             href={profile.github}
             target="_blank"
             rel="noreferrer"
-            className="group flex items-center gap-2 pb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-white/40 transition-colors hover:text-white"
+            className="group flex items-center gap-2 pb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-white/50 transition-colors hover:text-white"
           >
             All repos
             <span className="transition-transform duration-300 group-hover:translate-x-1">

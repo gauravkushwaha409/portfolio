@@ -146,7 +146,7 @@ export default function Experience() {
                         {exp.company} · {exp.location}
                       </p>
                     </div>
-                    <span className="font-mono text-[11px] text-white/20">
+                    <span className="font-mono text-[11px] text-white/50">
                       0{experiences.length - i}
                     </span>
                   </div>

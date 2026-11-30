@@ -128,7 +128,7 @@ export default function Hero() {
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               Available for new roles
             </span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-white/40">
+            <span className="font-mono text-[11px] uppercase tracking-[0.24em] text-white/50">
               {profile.yearsExperience} yrs · Full-stack
             </span>
           </div>
@@ -188,7 +188,7 @@ export default function Hero() {
                   {s.value}
                   <span className="text-ember">{s.suffix}</span>
                 </div>
-                <div className="mt-1 text-[10.5px] leading-tight text-white/40 sm:text-[11px]">
+                <div className="mt-1 text-[10.5px] leading-tight text-white/50 sm:text-[11px]">
                   {s.label}
                 </div>
               </div>
@@ -200,7 +200,7 @@ export default function Hero() {
       {/* scroll cue */}
       <div className="hero-scroll-cue absolute bottom-8 left-1/2 z-10 -translate-x-1/2">
         <div className="flex flex-col items-center gap-3">
-          <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/30">
+          <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/50">
             Scroll
           </span>
           <span className="relative h-10 w-px overflow-hidden bg-white/10">

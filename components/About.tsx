@@ -127,7 +127,7 @@ export default function About() {
             <div className="about-facts mt-10 flex flex-wrap gap-x-12 gap-y-5 border-t border-white/[0.07] pt-8">
               {about.facts.map((f) => (
                 <div key={f.label} className="about-fact">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/30">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/50">
                     {f.label}
                   </div>
                   <div className="mt-1.5 text-[13px] text-white/80">{f.value}</div>
@@ -171,7 +171,7 @@ export default function About() {
                       <div className="truncate text-[13.5px] font-medium text-white">
                         {profile.name}
                       </div>
-                      <div className="mt-0.5 truncate font-mono text-[9px] uppercase tracking-[0.14em] text-white/40">
+                      <div className="mt-0.5 truncate font-mono text-[9px] uppercase tracking-[0.14em] text-white/50">
                         {profile.location}
                       </div>
                     </div>
@@ -208,7 +208,7 @@ export default function About() {
                 </span>
                 <span className="text-ember">{s.suffix}</span>
               </div>
-              <p className="mt-3 text-[12px] leading-snug text-white/40">{s.label}</p>
+              <p className="mt-3 text-[12px] leading-snug text-white/50">{s.label}</p>
             </div>
           ))}
         </div>

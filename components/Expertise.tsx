@@ -113,7 +113,7 @@ function ExpertiseCard({
                 >
                   {item.index}
                 </span>
-                <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-white/25">
+                <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-white/50">
                   {item.years}
                 </span>
               </div>
@@ -126,7 +126,7 @@ function ExpertiseCard({
           <div className="text-right">
             <div className="font-display text-xl font-semibold tabular-nums" style={{ color: item.accent }}>
               {item.level}
-              <span className="text-[11px] text-white/30">%</span>
+              <span className="text-[11px] text-white/50">%</span>
             </div>
           </div>
         </div>
@@ -156,7 +156,7 @@ function ExpertiseCard({
           }`}
         >
           <div className="overflow-hidden">
-            <div className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-white/30">
+            <div className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-white/50">
               What that means in practice
             </div>
             <ul className="mt-3 space-y-2.5">
@@ -178,7 +178,7 @@ function ExpertiseCard({
               ))}
             </ul>
 
-            <div className="mt-5 font-mono text-[9.5px] uppercase tracking-[0.22em] text-white/30">
+            <div className="mt-5 font-mono text-[9.5px] uppercase tracking-[0.22em] text-white/50">
               Toolbox
             </div>
             <div className="mt-3 space-y-1.5">
@@ -188,7 +188,7 @@ function ExpertiseCard({
                   className="flex flex-wrap items-baseline gap-x-2 rounded-lg border border-white/[0.06] bg-white/[0.02] px-3 py-2"
                 >
                   <span className="text-[12px] font-medium text-white/80">{s.name}</span>
-                  <span className="font-mono text-[10px] text-white/30">— {s.note}</span>
+                  <span className="font-mono text-[10px] text-white/50">— {s.note}</span>
                 </div>
               ))}
             </div>
@@ -198,7 +198,7 @@ function ExpertiseCard({
         <button
           type="button"
           onClick={onActivate}
-          className="mt-4 flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.2em] text-white/30 transition-colors hover:text-white/60 lg:hidden"
+          className="mt-4 flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.2em] text-white/50 transition-colors hover:text-white/60 lg:hidden"
         >
           {active ? "Collapse" : "See details"}
           <span className={`transition-transform duration-300 ${active ? "rotate-180" : ""}`}>
@@ -318,7 +318,7 @@ export default function Expertise() {
 
         {/* active summary strip */}
         <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-xl border border-white/[0.07] bg-white/[0.02] px-5 py-3.5 backdrop-blur">
-          <span className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-white/30">
+          <span className="font-mono text-[9.5px] uppercase tracking-[0.22em] text-white/50">
             Now viewing
           </span>
           <span className="text-[13px] font-medium" style={{ color: current.accent }}>
@@ -357,7 +357,7 @@ export default function Expertise() {
         {/* principles */}
         <div className="mt-20">
           <div className="mb-8 flex items-center gap-4">
-            <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-white/30">
+            <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-white/50">
               How I work
             </span>
             <span className="h-px flex-1 bg-white/[0.07]" />
