@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/gsap";
 import { scrollToSection } from "@/lib/scrollTo";
 import HeroScene from "./HeroScene";
 import Magnetic from "./Magnetic";
@@ -11,8 +11,15 @@ export default function Hero() {
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      const start = () => {
+    // reduced motion: no intro and no scroll parallax, content stays static
+    if (prefersReducedMotion()) return;
+
+    const ctx = gsap.context(() => {}, rootRef);
+
+    // runs later (after the preloader), so register it on the context
+    // explicitly — otherwise ctx.revert() would miss these tweens
+    const start = () =>
+      ctx.add(() => {
         const tl = gsap.timeline({
           defaults: { ease: "power4.out" },
         });
@@ -78,18 +85,20 @@ export default function Hero() {
             scrub: true,
           },
         });
-      };
+      });
 
-      // wait for the preloader curtain to lift
-      if (document.body.classList.contains("site-ready")) {
-        start();
-      } else {
-        window.addEventListener("site:ready", start, { once: true });
-      }
-    }, rootRef);
+    // wait for the preloader curtain to lift
+    if (document.body.classList.contains("site-ready")) {
+      start();
+    } else {
+      window.addEventListener("site:ready", start, { once: true });
+    }
 
     ScrollTrigger.refresh();
-    return () => ctx.revert();
+    return () => {
+      window.removeEventListener("site:ready", start);
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -200,17 +209,6 @@ export default function Hero() {
         </div>
       </div>
 
-      <style jsx>{`
-        @keyframes scrollCue {
-          0% {
-            transform: translateY(-120%);
-          }
-          60%,
-          100% {
-            transform: translateY(280%);
-          }
-        }
-      `}</style>
     </div>
   );
 }

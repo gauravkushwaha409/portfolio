@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { navLinks, profile } from "@/data/site";
 import { scrollToSection } from "@/lib/scrollTo";
 
 export default function Navbar() {
   const navRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const wasOpen = useRef(false);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -16,6 +19,7 @@ export default function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
 
     const ctx = gsap.context(() => {
+      if (prefersReducedMotion()) return;
       gsap.fromTo(
         ".nav-item",
         { y: -18, opacity: 0 },
@@ -37,7 +41,27 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    document.documentElement.style.overflow = open ? "hidden" : "";
+    const sheet = sheetRef.current;
+    if (sheet) sheet.inert = !open; // closed sheet: out of tab order + a11y tree
+
+    // only touch the scroll lock on real changes, so the initial run
+    // doesn't clear the preloader's lock
+    if (open) {
+      document.documentElement.style.overflow = "hidden";
+      sheet?.querySelector<HTMLElement>("a")?.focus();
+    } else if (wasOpen.current) {
+      document.documentElement.style.overflow = "";
+    }
+    wasOpen.current = open;
+    if (!open) return;
+
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      toggleRef.current?.focus();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
   const go = (href: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -62,7 +86,7 @@ export default function Navbar() {
           className="nav-item group flex items-center gap-2.5 font-display text-[15px] font-semibold tracking-tight"
         >
           <span className="relative flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-brand via-ember to-flame text-[11px] font-bold text-ink">
-            AS
+            GK
             <span className="absolute inset-0 rounded-lg bg-gradient-to-br from-brand via-ember to-flame opacity-40 blur-md transition group-hover:opacity-70" />
           </span>
           <span className="text-white/90">
@@ -98,7 +122,11 @@ export default function Navbar() {
 
         {/* mobile toggle */}
         <button
-          aria-label="Toggle menu"
+          ref={toggleRef}
+          type="button"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-nav"
           onClick={() => setOpen((v) => !v)}
           className="nav-item relative z-[95] flex h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-full border border-white/10 bg-white/[0.04] md:hidden"
         >
@@ -117,6 +145,8 @@ export default function Navbar() {
 
       {/* mobile sheet */}
       <div
+        id="mobile-nav"
+        ref={sheetRef}
         className={`fixed inset-0 z-[92] flex flex-col justify-center bg-ink/95 px-8 backdrop-blur-2xl transition-all duration-500 md:hidden ${
           open ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
         }`}

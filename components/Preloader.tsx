@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { gsap } from "@/lib/gsap";
+import { gsap, prefersReducedMotion } from "@/lib/gsap";
 
 export default function Preloader() {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -14,8 +14,9 @@ export default function Preloader() {
     if (!root) return;
 
     // Skip the intro entirely for reduced motion
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (prefersReducedMotion()) {
       root.style.display = "none";
+      document.body.classList.add("site-ready");
       window.dispatchEvent(new Event("site:ready"));
       return;
     }
@@ -74,9 +75,13 @@ export default function Preloader() {
   return (
     <div
       ref={rootRef}
-      className="fixed inset-0 z-[150] flex items-center justify-center"
+      className="preloader fixed inset-0 z-[150] flex items-center justify-center"
       aria-hidden="true"
     >
+      {/* without JavaScript the curtain would never lift */}
+      <noscript>
+        <style>{".preloader{display:none!important}"}</style>
+      </noscript>
       {/* three curtain panels that wipe upward */}
       <div className="absolute inset-0 flex">
         <div className="preloader-line h-full w-1/3 bg-[#080a12]" />

@@ -56,17 +56,30 @@ export default function SmoothScroll() {
     };
 
     const onKey = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement)?.tagName;
-      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+      const el = e.target as HTMLElement | null;
+      if (
+        el &&
+        (el.isContentEditable ||
+          el.closest("input, textarea, select, [data-native-scroll]"))
+      )
+        return;
+      // Space activates focused buttons and links — leave it alone there
+      if (e.key === " " && el?.closest("button, a, [role='button']")) return;
+
       const vh = window.innerHeight;
       let next: number | null = null;
       if (e.key === "ArrowDown") next = target + vh * 0.16;
       else if (e.key === "ArrowUp") next = target - vh * 0.16;
-      else if (e.key === "PageDown" || e.key === " ") next = target + vh * 0.85;
-      else if (e.key === "PageUp") next = target - vh * 0.85;
+      else if (e.key === "PageDown" || (e.key === " " && !e.shiftKey))
+        next = target + vh * 0.85;
+      else if (e.key === "PageUp" || (e.key === " " && e.shiftKey))
+        next = target - vh * 0.85;
       else if (e.key === "Home") next = 0;
       else if (e.key === "End") next = maxScroll();
       if (next !== null) {
+        // stop the native scroll so the page doesn't move twice
+        e.preventDefault();
         current = window.scrollY;
         target = clamp(next);
       }

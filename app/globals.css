@@ -235,6 +235,27 @@ body {
   }
 }
 
+/* hero scroll cue */
+@keyframes scrollCue {
+  0% {
+    transform: translateY(-120%);
+  }
+  60%,
+  100% {
+    transform: translateY(280%);
+  }
+}
+
+/* failsafe: if JavaScript fails after load, the preloader still lifts */
+.preloader {
+  animation: preloader-failsafe 0s linear 6s forwards;
+}
+@keyframes preloader-failsafe {
+  to {
+    visibility: hidden;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marquee-track,
   .blink {

@@ -21,6 +21,6 @@ export function scrollToSection(selector: string, offset = 0) {
 
   // keep the URL hash in sync without triggering a native jump
   if (selector.startsWith("#")) {
-    history.replaceState(null, "", selector);
+    history.replaceState(history.state, "", selector);
   }
 }
