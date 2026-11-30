@@ -40,7 +40,6 @@ export default function HeroScene() {
     renderer.domElement.style.display = "block";
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x05060a, 0.05);
 
     const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
     camera.position.set(0, 0.15, 8.6);
@@ -61,14 +60,12 @@ export default function HeroScene() {
     const knotMaterial = new THREE.ShaderMaterial({
       uniforms: {
         uTime: { value: 0 },
-        uMouse: { value: new THREE.Vector2(0, 0) },
         uColorA: { value: new THREE.Color("#4f46e5") },
         uColorB: { value: new THREE.Color("#22d3ee") },
         uColorC: { value: new THREE.Color("#f472b6") },
       },
       vertexShader: /* glsl */ `
         uniform float uTime;
-        uniform vec2 uMouse;
         varying vec3 vNormal;
         varying vec3 vViewPosition;
         varying vec3 vWorldPos;
@@ -91,7 +88,6 @@ export default function HeroScene() {
       `,
       fragmentShader: /* glsl */ `
         uniform float uTime;
-        uniform vec2 uMouse;
         uniform vec3 uColorA;
         uniform vec3 uColorB;
         uniform vec3 uColorC;
@@ -259,16 +255,16 @@ export default function HeroScene() {
       raf = requestAnimationFrame(tick);
       if (!isVisible) return;
 
-      const t = clock.getElapsedTime();
+      // reduced motion slows every loop: time, rotation and pointer follow
+      const speed = prefersReduced ? 0.05 : 1;
+      const t = clock.getElapsedTime() * speed;
 
-      currentMouse.lerp(targetMouse, 0.045);
+      currentMouse.lerp(targetMouse, 0.045 * speed);
       currentScroll += (targetScroll - currentScroll) * 0.06;
 
       knotMaterial.uniforms.uTime.value = t;
-      knotMaterial.uniforms.uMouse.value.copy(currentMouse);
       pointMaterial.uniforms.uTime.value = t;
 
-      const speed = prefersReduced ? 0.05 : 1;
       knot.rotation.y += 0.0032 * speed;
       knot.rotation.x = 0.38 + Math.sin(t * 0.32) * 0.16 + currentMouse.y * 0.22;
       knot.position.x = currentMouse.x * 0.35;
@@ -303,6 +299,7 @@ export default function HeroScene() {
       pointGeometry.dispose();
       pointMaterial.dispose();
       renderer.dispose();
+      renderer.forceContextLoss();
       if (renderer.domElement.parentElement === mount) {
         mount.removeChild(renderer.domElement);
       }

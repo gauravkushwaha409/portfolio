@@ -36,13 +36,8 @@ export const buildOrbits: SceneBuilder = ({ isSmall, palette, intensity }) => {
     { radius: 3.6, tube: 0.008, tilt: [0.35, 1.1, -0.25], speed: 0.1, color: palette.c },
   ];
 
-  const satellites: {
-    mesh: THREE.Mesh;
-    radius: number;
-    speed: number;
-    phase: number;
-    tilt: THREE.Euler;
-  }[] = [];
+  /** each satellite hangs off a pivot that orbits inside its ring's plane */
+  const satellites: { pivot: THREE.Object3D; speed: number; phase: number }[] = [];
 
   const ringObjs: THREE.Mesh[] = [];
   const satGeo = new THREE.SphereGeometry(0.075, 16, 16);
@@ -66,17 +61,15 @@ export const buildOrbits: SceneBuilder = ({ isSmall, palette, intensity }) => {
         color: new THREE.Color(s === 0 ? def.color : palette.c),
       });
       const sat = new THREE.Mesh(satGeo, satMat);
-      const mount = new THREE.Object3D();
-      mount.rotation.copy(ring.rotation);
-      mount.add(sat);
+      const pivot = new THREE.Object3D();
+      pivot.add(sat);
       sat.position.x = def.radius;
-      root.add(mount);
+      // child of the ring, so it follows the ring's tilt and spin
+      ring.add(pivot);
       satellites.push({
-        mesh: mount as unknown as THREE.Mesh,
-        radius: def.radius,
+        pivot,
         speed: def.speed * 2.4,
         phase: Math.PI * (s + i * 0.35),
-        tilt: new THREE.Euler().copy(ring.rotation),
       });
     }
   });
@@ -109,7 +102,7 @@ export const buildOrbits: SceneBuilder = ({ isSmall, palette, intensity }) => {
 
     satellites.forEach((s) => {
       const a = t * s.speed * spin + s.phase;
-      s.mesh.rotation.y = a % (Math.PI * 2);
+      s.pivot.rotation.z = a % (Math.PI * 2);
     });
 
     dust.points.rotation.y = t * 0.016 * spin + mouse.x * 0.06;

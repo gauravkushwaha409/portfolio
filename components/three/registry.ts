@@ -8,9 +8,9 @@
  * Set `enabled: false` to render nothing at all for that section.
  *
  * Examples
- *   about:   "orbits"   → floating rings + core + satellites
- *   skills:  "network"  → node-link graph
- *   projects:"cubes"    → project tile stack
+ *   about:      "orbits"   → floating rings + core + satellites
+ *   experience: "network"  → node-link graph
+ *   projects:   "cubes"    → project tile stack
  *
  * You can also fine-tune the shader palette per section with
  * `colors: { a, b, c }` (primary / secondary / accent).
@@ -38,36 +38,26 @@ export const sceneConfig: Record<string, SceneConfig> = {
   about: {
     enabled: true,
     model: "orbits",
-    showSwitcher: true,
+    showSwitcher: false,
     colors: { a: "#4f46e5", b: "#22d3ee", c: "#f472b6" },
   },
   experience: {
     enabled: true,
     model: "network",
-    showSwitcher: true,
+    showSwitcher: false,
     colors: { a: "#6366f1", b: "#22d3ee", c: "#f472b6" },
   },
   projects: {
     enabled: true,
     model: "cubes",
-    showSwitcher: true,
+    showSwitcher: false,
     colors: { a: "#f472b6", b: "#818cf8", c: "#22d3ee" },
   },
   expertise: {
     enabled: true,
     model: "particles",
-    showSwitcher: true,
+    showSwitcher: false,
     colors: { a: "#22d3ee", b: "#6366f1", c: "#f472b6" },
-  },
-  skills: {
-    enabled: false,
-    model: "orbits",
-    showSwitcher: false,
-  },
-  contact: {
-    enabled: false,
-    model: "network",
-    showSwitcher: false,
   },
 };
 

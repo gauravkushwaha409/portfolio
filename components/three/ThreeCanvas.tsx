@@ -17,7 +17,8 @@ import { modelBuilders, type SceneBuilder } from "./models";
  * Configure via `MAX_LIVE_SCENES`.
  */
 const MAX_LIVE_SCENES = 3;
-const liveScenes = new Set<symbol>();
+/** live scene token → callback that turns that scene off when evicted */
+const liveScenes = new Map<symbol, () => void>();
 
 export type ThreeCanvasProps = {
   /** which registered model to render */
@@ -71,12 +72,16 @@ export default function ThreeCanvas({
     const claim = () => {
       if (claimed) return;
       claimed = true;
-      liveScenes.add(token);
-      // evict the oldest scene if we're over budget
+      liveScenes.set(token, () => {
+        // stays `claimed` until it scrolls away, so it won't steal a slot back
+        activeRef.current = false;
+        setBudgeted(false);
+      });
+      // evict the oldest scenes (Map keeps insertion order) if over budget
       while (liveScenes.size > MAX_LIVE_SCENES) {
-        const oldest = liveScenes.values().next().value;
-        if (oldest === undefined) break;
+        const [oldest, evict] = liveScenes.entries().next().value!;
         liveScenes.delete(oldest);
+        evict();
       }
       activeRef.current = liveScenes.has(token);
       setBudgeted(activeRef.current);
@@ -184,10 +189,11 @@ export default function ThreeCanvas({
       raf = requestAnimationFrame(tick);
       if (!isVisible || pausedRef.current) return;
 
-      const t = clock.getElapsedTime();
+      // reduced motion slows every loop: time, rotation and pointer follow
       const speed = prefersReduced ? 0.12 : 1;
+      const t = clock.getElapsedTime() * speed;
 
-      currentMouse.lerp(targetMouse, 0.05);
+      currentMouse.lerp(targetMouse, 0.05 * speed);
       built.update?.(t, currentMouse, speed);
       group.rotation.z = currentMouse.x * 0.05 * parallax;
 
@@ -204,6 +210,7 @@ export default function ThreeCanvas({
       window.removeEventListener("resize", onResize);
       built.dispose();
       renderer.dispose();
+      renderer.forceContextLoss(); // free the WebGL context slot right away
       if (renderer.domElement.parentElement === mount) {
         mount.removeChild(renderer.domElement);
       }
@@ -219,7 +226,7 @@ export default function ThreeCanvas({
           : "absolute inset-x-0 bottom-3 z-40 flex flex-wrap items-center justify-center gap-1.5 px-3"
       }
     >
-      <span className="mr-1 font-mono text-[9px] uppercase tracking-[0.2em] text-white/25">
+      <span className="mr-1 font-mono text-[9px] uppercase tracking-[0.2em] text-white/50">
         Model
       </span>
       {MODEL_KEYS.map((key) => (
