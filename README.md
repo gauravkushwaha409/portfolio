@@ -15,7 +15,7 @@ An animated, production-ready developer portfolio built with **Next.js 14 (App R
 | **Smooth scroll** | Dependency-free rAF scroll driver with a shared `window.__scrollTarget()` API; falls back to native on touch / reduced-motion. |
 | **GSAP motion** | Masked line reveals, staggered section entrances, scroll-scrubbed timeline rail, animated skill bars, count-up stats, magnetic buttons, 3D tilt project cards. |
 | **Design system** | Custom Tailwind theme (ink/panel/brand/ember/flame), fluid `clamp()` typography, film grain, faint grid, glass panels, gradient text. |
-| **Sections** | Hero · tech marquee · About + stats · Experience timeline · Selected work · Skills · Contact · Footer. |
+| **Sections** | Hero · tech marquee · About + stats · Experience timeline · Expertise · Selected work · Skills · Interactive terminal · Contact · Footer. |
 | **Extras** | Custom cursor (desktop), scroll progress bar, copy-email toast, downloadable résumé, mobile nav sheet, `prefers-reduced-motion` support. |
 
 ---
@@ -23,14 +23,15 @@ An animated, production-ready developer portfolio built with **Next.js 14 (App R
 ## 🚀 Run locally
 
 ```bash
-npm install
-npm run dev        # http://localhost:3000
+pnpm install
+pnpm dev           # http://localhost:3000
 ```
 
-Production build:
+Lint and production build:
 
 ```bash
-npm run build && npm start
+pnpm lint
+pnpm build && pnpm start
 ```
 
 > Requires Node 18.17+ (Node 20 recommended).
@@ -53,19 +54,24 @@ npm run build && npm start
 │   ├── Navbar.tsx          # sticky nav + mobile sheet
 │   ├── About.tsx           # bio, portrait card, count-up stats
 │   ├── Experience.tsx      # scroll-scrubbed timeline
+│   ├── Expertise.tsx       # discipline cards + "how I work" principles
 │   ├── Projects.tsx        # project grid + mock UI visuals
 │   ├── TiltCard.tsx        # 3D hover tilt wrapper
 │   ├── Skills.tsx          # animated proficiency bars
+│   ├── TerminalSection.tsx # terminal section layout + side cards
+│   ├── Terminal.tsx        # interactive terminal UI
 │   ├── Contact.tsx         # CTA + copy email + résumé
 │   ├── Footer.tsx
 │   ├── Magnetic.tsx        # magnetic hover buttons
 │   ├── RevealHeading.tsx   # word-level masked heading reveal
 │   ├── CustomCursor.tsx
 │   ├── ScrollProgress.tsx
-│   └── Marquee.tsx
+│   ├── Marquee.tsx
+│   └── three/              # reusable Three.js models, registry and canvas
 ├── lib/
-│   ├── gsap.ts             # single GSAP + ScrollTrigger registration
-│   └── scrollTo.ts         # anchor helper wired to the scroll driver
+│   ├── gsap.ts             # GSAP + ScrollTrigger registration, reduced-motion helper
+│   ├── scrollTo.ts         # anchor helper wired to the scroll driver
+│   └── terminal.ts         # terminal commands and parser
 ├── data/
 │   └── site.ts             # ← ALL CONTENT LIVES HERE (edit this)
 └── public/
@@ -89,7 +95,7 @@ export const profile = {
 };
 ```
 
-Update `experiences`, `projects`, `skillGroups`, `marqueeItems` and `navLinks` in the same file — no component edits needed.
+Update `experiences`, `projects`, `skillGroups`, `expertise`, `principles`, `marqueeItems` and `navLinks` in the same file. A few section intros (hero headline, section blurbs) are written inline in their components.
 
 **2. Résumé** — drop your PDF into `public/` and point `profile.resume` at it.
 
@@ -107,16 +113,16 @@ Update `experiences`, `projects`, `skillGroups`, `marqueeItems` and `navLinks` i
 - Three.js scene **pauses** when scrolled out of view (`IntersectionObserver`) and disposes all GPU resources on unmount.
 - Knot segment count, particle count and pixel ratio scale down below 768px.
 - Only `three` and `gsap` are runtime deps — no animation framework bloat.
-- `prefers-reduced-motion` disables the preloader, smooth scroll, cursor and heavy loops.
-- Production build: **~279 kB first-load JS** (Three.js included).
+- `prefers-reduced-motion` disables the preloader, smooth scroll, cursor, entrance animations, tilt and magnetic effects, and slows the 3D loops.
+- Production build: **~292 kB first-load JS** (Three.js included).
 
 ## 🌐 Deploying
 
 Zero-config on **Vercel** — import the repo and deploy. Any Node host works too:
 
 ```bash
-npm run build
-npm start   # serves on :3000
+pnpm build
+pnpm start   # serves on :3000
 ```
 
 ---
@@ -138,7 +144,6 @@ This build adds **five swappable Three.js models** and a detailed **Expertise** 
 | Experience | `components/Experience.tsx` | **Network** | right-rail accent |
 | Expertise | `components/Expertise.tsx` | **Particles** | galaxy backdrop |
 | Projects | `components/Projects.tsx` | **Cubes** | behind the header |
-| Skills / Contact | — | _disabled_ | toggle on via config |
 
 ## Choosing a model — `components/three/registry.ts`
 
@@ -149,14 +154,12 @@ export const sceneConfig: Record<string, SceneConfig> = {
   about: {
     enabled: true,          // false → no canvas at all
     model: "orbits",        // "orbits" | "network" | "cubes" | "knot" | "particles"
-    showSwitcher: true,     // dev chip row, set false for production
+    showSwitcher: false,    // true → dev chip row to preview models
     colors: { a: "#4f46e5", b: "#22d3ee", c: "#f472b6" },
   },
-  experience: { enabled: true, model: "network",  showSwitcher: true },
-  projects:   { enabled: true, model: "cubes",    showSwitcher: true },
-  expertise:  { enabled: true, model: "particles",showSwitcher: true },
-  skills:     { enabled: false, model: "orbits",  showSwitcher: false },
-  contact:    { enabled: false, model: "network", showSwitcher: false },
+  experience: { enabled: true, model: "network",   showSwitcher: false },
+  projects:   { enabled: true, model: "cubes",     showSwitcher: false },
+  expertise:  { enabled: true, model: "particles", showSwitcher: false },
 };
 ```
 
@@ -265,7 +268,8 @@ Aliases: `me`/`about` → `whoami`, `stack`/`tech` → `skills`, `jobs`/`cv` →
   (`open exp<Tab>` → `experience`)
 - **↑ / ↓** — session history
 - **Ctrl+L** — clear · **Ctrl+C** — interrupt
-- **Unknown commands** suggest the closest match (`hire` → "did you mean hire-me?")
+- **Esc** — leave the terminal (Tab on an empty prompt also moves focus on)
+- **Unknown commands** suggest the closest match (`hire` → "did you mean sudo hire-me?")
 - **Tappable chips** under the terminal so mobile users never have to type
 - Several commands **scroll the page** to the relevant section
 
