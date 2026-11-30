@@ -5,7 +5,6 @@ import {
   expertise,
   projects,
   skillGroups,
-  contact,
   navLinks,
 } from "@/data/site";
 

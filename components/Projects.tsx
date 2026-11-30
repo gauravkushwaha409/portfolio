@@ -7,8 +7,6 @@ import RevealHeading from "./RevealHeading";
 import TiltCard from "./TiltCard";
 import ThreeCanvas from "./three/ThreeCanvas";
 import { sceneConfig, type ModelKey } from "./three/registry";
-import ModelChips from "./three/ModelChips";
-import { useState } from "react";
 
 function ProjectVisual({ accent, title }: { accent: string; title: string }) {
   return (
@@ -174,7 +172,7 @@ function ProjectCard({ p, large }: { p: Project; large?: boolean }) {
 export default function Projects() {
   const rootRef = useRef<HTMLDivElement>(null);
   const cfg = sceneConfig.projects;
-  const [model, setModel] = useState<ModelKey>(cfg.model);
+  const model: ModelKey = cfg.model;
 
   useEffect(() => {
     // reduced motion: skip entrance animations, content renders in place

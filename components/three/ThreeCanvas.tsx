@@ -57,7 +57,10 @@ export default function ThreeCanvas({
 }: ThreeCanvasProps) {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const pausedRef = useRef(paused);
-  pausedRef.current = paused;
+  // refs may only be written outside render (React 19 / compiler rules)
+  useEffect(() => {
+    pausedRef.current = paused;
+  }, [paused]);
   const activeRef = useRef(false);
   const [budgeted, setBudgeted] = useState(true);
 

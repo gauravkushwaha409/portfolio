@@ -1,8 +1,8 @@
 # Gaurav Kushwaha — Full-Stack Engineer Portfolio
 
-An animated, production-ready developer portfolio built with **Next.js 14 (App Router)**, **Tailwind CSS**, **GSAP (ScrollTrigger)** and **Three.js** — featuring a custom WebGL hero, scroll-driven storytelling and 60fps micro-interactions.
+An animated, production-ready developer portfolio built with **Next.js 16 (App Router)**, **React 19**, **Tailwind CSS**, **GSAP (ScrollTrigger)** and **Three.js** — featuring a custom WebGL hero, scroll-driven storytelling and 60fps micro-interactions.
 
-![Stack](https://img.shields.io/badge/Next.js-14-black) ![Stack](https://img.shields.io/badge/Tailwind-3.4-38bdf8) ![Stack](https://img.shields.io/badge/GSAP-3.12-88ce02) ![Stack](https://img.shields.io/badge/Three.js-r169-white)
+![Stack](https://img.shields.io/badge/Next.js-16-black) ![Stack](https://img.shields.io/badge/React-19-61dafb) ![Stack](https://img.shields.io/badge/Tailwind-3.4-38bdf8) ![Stack](https://img.shields.io/badge/GSAP-3.12-88ce02) ![Stack](https://img.shields.io/badge/Three.js-r169-white)
 
 ---
 
@@ -34,7 +34,7 @@ pnpm lint
 pnpm build && pnpm start
 ```
 
-> Requires Node 18.17+ (Node 20 recommended).
+> Requires Node 20.9+ (Next.js 16 minimum).
 
 ---
 
@@ -228,7 +228,7 @@ export const expertise: Expertise[] = [
     tagline: "Interfaces that feel instant and look intentional.",
     summary: "...",
     capabilities: ["...", "..."],           // what that means in practice
-    stack: [{ name: "React 18", note: "concurrent, suspense" }],
+    stack: [{ name: "React 19", note: "hooks, composition" }],
     level: 95,                               // drives the bar
     years: "3+ yrs",
     accent: "#6366f1",
