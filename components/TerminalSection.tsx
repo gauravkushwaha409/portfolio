@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { gsap } from "@/lib/gsap";
+import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import RevealHeading from "./RevealHeading";
 import Terminal from "./Terminal";
 
@@ -9,6 +9,8 @@ export default function TerminalSection() {
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // reduced motion: skip entrance animations, content renders in place
+    if (prefersReducedMotion()) return;
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ".term-window",

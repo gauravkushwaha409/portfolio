@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { gsap } from "@/lib/gsap";
+import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { profile, projects, type Project } from "@/data/site";
 import RevealHeading from "./RevealHeading";
 import TiltCard from "./TiltCard";
@@ -177,6 +177,8 @@ export default function Projects() {
   const [model, setModel] = useState<ModelKey>(cfg.model);
 
   useEffect(() => {
+    // reduced motion: skip entrance animations, content renders in place
+    if (prefersReducedMotion()) return;
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>(".project-card-wrap").forEach((el) => {
         gsap.fromTo(

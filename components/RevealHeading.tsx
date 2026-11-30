@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { gsap } from "@/lib/gsap";
+import { Fragment, useEffect, useRef } from "react";
+import { gsap, prefersReducedMotion } from "@/lib/gsap";
 
 /**
  * Splits a heading into words and reveals them with a masked
@@ -20,7 +20,7 @@ export default function RevealHeading({
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || prefersReducedMotion()) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -45,17 +45,21 @@ export default function RevealHeading({
   return (
     <h2 ref={ref} className={className}>
       {words.map((word, i) => (
-        <span key={i} className="rh-word line-mask line-mask--inline mr-[0.26em]">
-          <span
-            className={
-              highlightFrom !== undefined && i >= highlightFrom
-                ? "text-gradient-soft inline-block"
-                : "inline-block"
-            }
-          >
-            {word}
+        <Fragment key={i}>
+          <span className="rh-word line-mask line-mask--inline">
+            <span
+              className={
+                highlightFrom !== undefined && i >= highlightFrom
+                  ? "text-gradient-soft inline-block"
+                  : "inline-block"
+              }
+            >
+              {word}
+            </span>
           </span>
-        </span>
+          {/* real spaces keep the heading readable for screen readers and search */}
+          {i < words.length - 1 && " "}
+        </Fragment>
       ))}
     </h2>
   );

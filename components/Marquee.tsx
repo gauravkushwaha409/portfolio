@@ -11,6 +11,8 @@ export default function Marquee() {
           {items.map((item, i) => (
             <span
               key={`${item}-${i}`}
+              // the second copy only exists for the seamless loop
+              aria-hidden={i >= marqueeItems.length || undefined}
               className="flex items-center gap-10 font-mono text-[12px] uppercase tracking-[0.28em] text-white/30"
             >
               {item}

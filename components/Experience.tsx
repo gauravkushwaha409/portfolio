@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { gsap } from "@/lib/gsap";
+import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { experiences } from "@/data/site";
 import RevealHeading from "./RevealHeading";
 import ThreeCanvas from "./three/ThreeCanvas";
@@ -15,6 +15,8 @@ export default function Experience() {
   const [model, setModel] = useState<ModelKey>(cfg.model);
 
   useEffect(() => {
+    // reduced motion: skip entrance animations, content renders in place
+    if (prefersReducedMotion()) return;
     const ctx = gsap.context(() => {
       // progress line grows with scroll
       gsap.fromTo(

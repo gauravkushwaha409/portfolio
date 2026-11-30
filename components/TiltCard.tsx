@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap } from "@/lib/gsap";
+import { gsap, prefersReducedMotion } from "@/lib/gsap";
 
 export default function TiltCard({
   children,
@@ -21,7 +21,7 @@ export default function TiltCard({
     const wrap = wrapRef.current;
     const card = cardRef.current;
     if (!wrap || !card) return;
-    if (window.matchMedia("(pointer: coarse)").matches) return;
+    if (window.matchMedia("(pointer: coarse)").matches || prefersReducedMotion()) return;
 
     const rect = wrap.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { gsap } from "@/lib/gsap";
+import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { about, profile } from "@/data/site";
 import RevealHeading from "./RevealHeading";
 import ThreeCanvas from "./three/ThreeCanvas";
@@ -15,6 +15,8 @@ export default function About() {
   const [model, setModel] = useState<ModelKey>(cfg.model);
 
   useEffect(() => {
+    // reduced motion: skip entrance animations, content renders in place
+    if (prefersReducedMotion()) return;
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ".about-para",
@@ -26,6 +28,18 @@ export default function About() {
           stagger: 0.14,
           ease: "power3.out",
           scrollTrigger: { trigger: ".about-copy", start: "top 78%" },
+        }
+      );
+
+      gsap.fromTo(
+        ".about-portrait",
+        { y: 28, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.9,
+          ease: "power3.out",
+          scrollTrigger: { trigger: ".about-portrait", start: "top 85%" },
         }
       );
 
@@ -62,6 +76,8 @@ export default function About() {
         const num = parseFloat(raw);
         if (Number.isNaN(num)) return;
         const decimals = (raw.split(".")[1] || "").length;
+        // markup holds the real value (no-JS / reduced motion); count from 0 here
+        el.textContent = (0).toFixed(decimals);
         const obj = { v: 0 };
         gsap.to(obj, {
           v: num,
@@ -110,7 +126,7 @@ export default function About() {
 
             <div className="about-facts mt-10 flex flex-wrap gap-x-12 gap-y-5 border-t border-white/[0.07] pt-8">
               {about.facts.map((f) => (
-                <div key={f.label}>
+                <div key={f.label} className="about-fact">
                   <div className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/30">
                     {f.label}
                   </div>
@@ -122,7 +138,7 @@ export default function About() {
 
           {/* portrait / signature card */}
           <div className="relative">
-            <div className="about-fact relative overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-white/[0.05] to-transparent p-2">
+            <div className="about-portrait relative overflow-hidden rounded-2xl border border-white/[0.08] bg-gradient-to-b from-white/[0.05] to-transparent p-2">
               <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#0a0c14]">
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(99,102,241,0.28),transparent_62%)]" />
                 <div className="absolute inset-0 bg-grid-faint [background-size:28px_28px] opacity-50" />
@@ -188,7 +204,7 @@ export default function About() {
               <div className="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-brand/20 blur-2xl transition group-hover:bg-brand/35" />
               <div className="font-display text-4xl font-semibold tracking-tight text-white sm:text-5xl">
                 <span className="stat-value" data-value={s.value}>
-                  0
+                  {s.value}
                 </span>
                 <span className="text-ember">{s.suffix}</span>
               </div>

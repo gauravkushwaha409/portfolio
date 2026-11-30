@@ -1,15 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { gsap } from "@/lib/gsap";
+import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { contact, profile } from "@/data/site";
 
 export default function Contact() {
   const rootRef = useRef<HTMLDivElement>(null);
   const emailRef = useRef<HTMLDivElement>(null);
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
+  const copied = copyStatus === "copied";
 
   useEffect(() => {
+    // reduced motion: skip entrance animations, content renders in place
+    if (prefersReducedMotion()) return;
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ".contact-line > span",
@@ -43,11 +46,12 @@ export default function Contact() {
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(profile.email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
+      setCopyStatus("copied");
     } catch {
-      window.location.href = `mailto:${profile.email}`;
+      // clipboard blocked (permissions / insecure context): say so in place
+      setCopyStatus("failed");
     }
+    setTimeout(() => setCopyStatus("idle"), 2400);
   };
 
   return (
@@ -107,11 +111,13 @@ export default function Contact() {
             </button>
           </div>
           <span
-            className={`font-mono text-[10.5px] uppercase tracking-[0.24em] text-emerald-400/80 transition-opacity duration-300 ${
-              copied ? "opacity-100" : "opacity-0"
-            }`}
+            role="status"
+            className={`font-mono text-[10.5px] uppercase tracking-[0.24em] transition-opacity duration-300 ${
+              copyStatus === "failed" ? "text-rose-400/90" : "text-emerald-400/80"
+            } ${copyStatus === "idle" ? "opacity-0" : "opacity-100"}`}
           >
-            Copied to clipboard ✓
+            {copyStatus === "copied" && "Copied to clipboard ✓"}
+            {copyStatus === "failed" && "Couldn't copy — select the address above"}
           </span>
         </div>
 

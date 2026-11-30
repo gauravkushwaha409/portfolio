@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { gsap } from "@/lib/gsap";
+import { gsap, prefersReducedMotion } from "@/lib/gsap";
 import { skillGroups } from "@/data/site";
 import RevealHeading from "./RevealHeading";
 
@@ -25,6 +25,8 @@ export default function Skills() {
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    // reduced motion: skip entrance animations, content renders in place
+    if (prefersReducedMotion()) return;
     const ctx = gsap.context(() => {
       gsap.utils.toArray<HTMLElement>(".skill-card").forEach((card, ci) => {
         gsap.fromTo(
