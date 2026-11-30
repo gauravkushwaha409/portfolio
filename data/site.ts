@@ -5,10 +5,10 @@ export const profile = {
   location: "Nepal · Remote-friendly",
   yearsExperience: "3",
   email: "dev.gaurav409@gmail.com",
-  github: "https://github.com/gauravsingh409",
+  github: "https://github.com/gauravkushwaha409",
   resume: "/Gaurav-Kushwaha-Resume.pdf",
   socials: [
-    { label: "GitHub", href: "https://github.com/gauravsingh409", handle: "@gauravsingh409" },
+    { label: "GitHub", href: "https://github.com/gauravkushwaha409", handle: "@gauravkushwaha409" },
   ],
   stats: [
     { value: "3", suffix: "yrs", label: "Shipping production software" },
