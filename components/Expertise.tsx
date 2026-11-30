@@ -302,7 +302,7 @@ export default function Expertise() {
           </div>
           <div className="pb-2">
             <p className="max-w-[300px] text-[13px] leading-relaxed text-mist">
-              Six disciplines, each backed by shipped work — not just tools I've
+              Six disciplines, each backed by shipped work — not just tools I&apos;ve
               read about. Hover a card to see the specifics.
             </p>
             {cfg.enabled && cfg.showSwitcher && (
